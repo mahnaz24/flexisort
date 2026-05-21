@@ -14,14 +14,18 @@ class FlexiSortApp:
         header_frame.pack(fill=tk.X)
         # create  frame for image
         image_frame = tk.Frame(header_frame, bg="#eaf2ff")
-        image_frame.pack(side=tk.LEFT)
+        image_frame.pack(side=tk.LEFT, pady=(0,10), padx=(10,10))
 
         # create  frame for text
         text_frame = tk.Frame(header_frame, bg="#eaf2ff")
         text_frame.pack(side=tk.LEFT)
+         # create control frame for buttons
+        control_frame = tk.Frame(self.root)
+        control_frame.pack()
+
         # create image object
         self.logo_image = tk.PhotoImage(file="logo.png")  # Load your logo image here
-        self.logo_image = self.logo_image.subsample(14, 14)  # Resize the image to fit the header
+        self.logo_image = self.logo_image.subsample(16, 16)  # Resize the image to fit the header
         self.label_image = tk.Label(image_frame, image=self.logo_image, bg="#eaf2ff")
         self.label_image.pack(anchor=tk.W, side=tk.LEFT)
 
@@ -32,8 +36,12 @@ class FlexiSortApp:
         self.label_subtitle = tk.Label(text_frame, text = "Smart File Organizer",fg="blue", bg="#eaf2ff",justify="left",font=("Arial", 12, "italic"))
         self.label_subtitle.pack(anchor=tk.W)
 
-        self.label_description = tk.Label(text_frame, text ="Select a folder to organize your files automatically.", bg="#eaf2ff",justify="left" ,font=("Arial", 10))
+        self.label_description = tk.Label(text_frame, text ="Select a folder to organize your files automatically.", bg="#eaf2ff",fg="#333333",justify="left" ,font=("Arial", 10))
         self.label_description.pack(anchor=tk.W)
+
+        # create button to select folder
+        self.button_select_folder = tk.Button(control_frame, text="📁Select Folder", bg="#3b82f6", fg="white", font=("Arial", 12), cursor="hand2")
+        self.button_select_folder.pack(pady=(10,20))
 
 
 root = tk.Tk() # Create the main Tkinter window object
