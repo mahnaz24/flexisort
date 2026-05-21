@@ -40,7 +40,7 @@ class FlexiSortApp:
         self.label_description.pack(anchor=tk.W)
 
         # create button to select folder
-        self.button_select_folder = tk.Button(control_frame, text="📁Select Folder", bg="#3b82f6", fg="white", font=("Arial", 12), cursor="hand2")
+        self.button_select_folder = tk.Button(control_frame, text="📁 Select Folder", bg="#3b82f6", fg="white", font=("Arial", 12,"bold"), width=30 ,cursor="hand2")
         self.button_select_folder.pack(pady=(10,20))
 
 
