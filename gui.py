@@ -3,15 +3,39 @@ import tkinter as tk
 class FlexiSortApp:
     def __init__(self,root):
         self.root = root
-        self.root.title("FlexiSort")
-        self.root.geometry("400x300")
+        self.root.title("FlexiSort - Smart File Organizer")
+        self.root.geometry("700x500")
+        self.create_widgets()
 
     def create_widgets(self):
-        # create  label widget in the main window
-        self.label_title = tk.Label(self.root, text = "Welcome to FlexiSort!", font=("Arial", 16))
-        self.label_title.pack()
+       
+        # create  frame for header
+        header_frame =tk.Frame(self.root, bg="#eaf2ff")
+        header_frame.pack(fill=tk.X)
+        # create  frame for image
+        image_frame = tk.Frame(header_frame, bg="#eaf2ff")
+        image_frame.pack(side=tk.LEFT)
 
-    def run_app(self):
-        root = tk.TK() # Create the main Tkinter window object
-        app = FlexiSortApp(root) # Create the application object and connect it to the main window
-        root.mainloop() # Start the Tkinter event loop and keep the window open
+        # create  frame for text
+        text_frame = tk.Frame(header_frame, bg="#eaf2ff")
+        text_frame.pack(side=tk.LEFT)
+        # create image object
+        self.logo_image = tk.PhotoImage(file="logo.png")  # Load your logo image here
+        self.logo_image = self.logo_image.subsample(14, 14)  # Resize the image to fit the header
+        self.label_image = tk.Label(image_frame, image=self.logo_image, bg="#eaf2ff")
+        self.label_image.pack(anchor=tk.W, side=tk.LEFT)
+
+        # create  label widget in the main window
+        self.label_app_name = tk.Label(text_frame, text = "FlexiSort",fg="darkblue",  bg="#eaf2ff",justify="left",font=("Arial", 20, "bold"))
+        self.label_app_name.pack(anchor=tk.W)
+
+        self.label_subtitle = tk.Label(text_frame, text = "Smart File Organizer",fg="blue", bg="#eaf2ff",justify="left",font=("Arial", 12, "italic"))
+        self.label_subtitle.pack(anchor=tk.W)
+
+        self.label_description = tk.Label(text_frame, text ="Select a folder to organize your files automatically.", bg="#eaf2ff",justify="left" ,font=("Arial", 10))
+        self.label_description.pack(anchor=tk.W)
+
+
+root = tk.Tk() # Create the main Tkinter window object
+app = FlexiSortApp(root) # Create the application object and connect it to the main window
+root.mainloop() # Start the Tkinter event loop and keep the window open
