@@ -51,8 +51,15 @@ class FlexiSortApp:
         label_folder_title.pack(anchor="w", padx=(5,0), pady=(10,0))
 
         # create a dynamic label to display the selected folder path
-        self.label_folder_path = tk.Label(self.folder_info_frame, text="", font=("Arial", 10), bg="#c1f0c1", fg="darkgreen" ,width=60,anchor="w",bd=1, relief="sunken",height=2)
+        self.label_folder_path = tk.Label(self.folder_info_frame, text="", font=("Arial", 10), bg="#ecfdf5", fg="darkgreen" ,width=60,anchor="w",bd=1, relief="sunken",height=2)
         self.label_folder_path.pack(fill=tk.X,padx=5, pady=(10,0))
+
+        # create actions frame
+        self.actions_frame = tk.Frame(self.root)
+        self.actions_frame.pack()
+        # create button to start organizing files
+        self.button_organize_files = tk.Button(self.actions_frame, text="📁 Organize Files", bg="#10b981", fg="white", font=("Arial", 12,"bold"), width=30 ,cursor="hand2")
+        self.button_organize_files.pack(pady=(10,20))
 
 
 root = tk.Tk() # Create the main Tkinter window object
