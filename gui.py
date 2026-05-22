@@ -40,7 +40,7 @@ class FlexiSortApp:
         self.label_description.pack(anchor=tk.W)
 
         # create button to select folder
-        self.button_select_folder = tk.Button(control_frame, text="📁 Select Folder", bg="#3b82f6", fg="white", font=("Arial", 12,"bold"), width=30 ,cursor="hand2")
+        self.button_select_folder = tk.Button(control_frame, text="📁 Select Folder", bg="LightSkyBlue", fg="white", font=("Arial", 12,"bold"), width=30 ,cursor="hand2")
         self.button_select_folder.pack(pady=(10,20))
 
         #create a frame to display the selected dolder path
@@ -60,6 +60,18 @@ class FlexiSortApp:
         # create button to start organizing files
         self.button_organize_files = tk.Button(self.actions_frame, text="📁 Organize Files", bg="#10b981", fg="white", font=("Arial", 12,"bold"), width=30 ,cursor="hand2")
         self.button_organize_files.pack(pady=(10,20))
+
+        # create frame for display results
+        self.results_frame = tk.Frame(self.root, bd=1, relief="sunken")
+        self.results_frame.pack(fill=tk.BOTH, expand=True, padx=30, pady=(5,10))
+
+        # Create a label for the results section title
+        label_results_title = tk.Label(self.results_frame, text="Results", font=("Arial", 10, "bold"))
+        label_results_title.pack(anchor="w", padx=(5,0), pady=(10,10))
+
+        # Create a text box to show operation results
+        self.text_results = tk.Label(self.results_frame, text="", font=("Arial", 10), width=60, bd=1, relief="raised")
+        self.text_results.pack(fill=tk.BOTH, expand=True, padx=5, pady=(0,10))
 
 
 root = tk.Tk() # Create the main Tkinter window object
