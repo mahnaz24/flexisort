@@ -43,6 +43,17 @@ class FlexiSortApp:
         self.button_select_folder = tk.Button(control_frame, text="📁 Select Folder", bg="#3b82f6", fg="white", font=("Arial", 12,"bold"), width=30 ,cursor="hand2")
         self.button_select_folder.pack(pady=(10,20))
 
+        #create a frame to display the selected dolder path
+        self.folder_info_frame = tk.Frame(self.root)
+        self.folder_info_frame.pack(fill=tk.X, padx=30, pady=(0,10))
+        #crate a label for the selected folder title
+        label_folder_title = tk.Label(self.folder_info_frame, text="Selected Folder:", font=("Arial",10, "bold"))
+        label_folder_title.pack(anchor="w", padx=(5,0), pady=(10,0))
+
+        # create a dynamic label to display the selected folder path
+        self.label_folder_path = tk.Label(self.folder_info_frame, text="", font=("Arial", 10), bg="#c1f0c1", fg="darkgreen" ,width=60,anchor="w",bd=1, relief="sunken",height=2)
+        self.label_folder_path.pack(fill=tk.X,padx=5, pady=(10,0))
+
 
 root = tk.Tk() # Create the main Tkinter window object
 app = FlexiSortApp(root) # Create the application object and connect it to the main window
