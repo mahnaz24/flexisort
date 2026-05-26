@@ -1,5 +1,7 @@
 import tkinter as tk
 from tkinter import filedialog
+from scanner import scan_folder
+from organizer import get_file_extension , categorize_file
 
 class FlexiSortApp:
     def __init__(self,root):
@@ -83,6 +85,18 @@ class FlexiSortApp:
         if path:
             self.selected_folder = path
             self.label_folder_path.config(text=path)
+    
+    def organize_files(self):
+        # This method will be called when the organize button is clicked
+        #  check if a folder has been selected
+        if not hasattr(self, 'selected_folder'):
+            # delete previous results if any
+            self.text_results.delete("1.0", tk.END)
+            # insert message to select a folder first
+            self.text_results.insert(tk.END, "Please select a folder first.\n")
+            return
+         # scan files from the selected folder
+        files = scan_folder(self.selected_folder)
 
 
 
