@@ -1,4 +1,5 @@
 import tkinter as tk
+from tkinter import filedialog
 
 class FlexiSortApp:
     def __init__(self,root):
@@ -40,7 +41,7 @@ class FlexiSortApp:
         self.label_description.pack(anchor=tk.W)
 
         # create button to select folder
-        self.button_select_folder = tk.Button(control_frame, text="📁 Select Folder", bg="LightSkyBlue", fg="white", font=("Arial", 12,"bold"), width=30 ,cursor="hand2")
+        self.button_select_folder = tk.Button(control_frame, text="📁 Select Folder", bg="LightSkyBlue", fg="white", font=("Arial", 12,"bold"), width=30 ,cursor="hand2", command=self.select_folder)
         self.button_select_folder.pack(pady=(10,20))
 
         #create a frame to display the selected dolder path
@@ -72,6 +73,18 @@ class FlexiSortApp:
         # Create a text box to show operation results
         self.text_results = tk.Label(self.results_frame, text="", font=("Arial", 10), width=60, bd=1, relief="raised")
         self.text_results.pack(fill=tk.BOTH, expand=True, padx=5, pady=(0,10))
+    
+    def select_folder(self):
+        # This method will be called when the "Select Folder" button is clicked
+        path = filedialog.askdirectory(
+            title="Select a Folder",
+            mustexist=True  # Ensure selected folder already exists
+        )
+        if path:
+            self.selected_folder = path
+            self.label_folder_path.config(text=path)
+
+
 
 
 root = tk.Tk() # Create the main Tkinter window object
