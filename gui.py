@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import filedialog
 from scanner import scan_folder
+from mover import FileMover
 from organizer import get_file_extension , categorize_file
 
 class FlexiSortApp:
@@ -61,7 +62,7 @@ class FlexiSortApp:
         self.actions_frame = tk.Frame(self.root)
         self.actions_frame.pack()
         # create button to start organizing files
-        self.button_organize_files = tk.Button(self.actions_frame, text="📁 Organize Files", bg="#10b981", fg="white", font=("Arial", 12,"bold"), width=30 ,cursor="hand2")
+        self.button_organize_files = tk.Button(self.actions_frame, text="📁 Organize Files", bg="#10b981", fg="white", font=("Arial", 12,"bold"), width=30 ,cursor="hand2", command=self.organize_files)
         self.button_organize_files.pack(pady=(10,20))
 
         # create frame for display results
@@ -73,7 +74,7 @@ class FlexiSortApp:
         label_results_title.pack(anchor="w", padx=(5,0), pady=(10,10))
 
         # Create a text box to show operation results
-        self.text_results = tk.Label(self.results_frame, text="", font=("Arial", 10), width=60, bd=1, relief="raised")
+        self.text_results = tk.Text(self.results_frame, font=("Arial", 10), width=60, bd=1, relief="raised")
         self.text_results.pack(fill=tk.BOTH, expand=True, padx=5, pady=(0,10))
     
     def select_folder(self):
@@ -95,8 +96,26 @@ class FlexiSortApp:
             # insert message to select a folder first
             self.text_results.insert(tk.END, "Please select a folder first.\n")
             return
+        self.text_results.delete("1.0", tk.END)  # Clear previous results
          # scan files from the selected folder
         files = scan_folder(self.selected_folder)
+
+        # create a FileMover object for the selected folder
+        file_mover = FileMover(self.selected_folder)
+
+        #
+        for file in files:
+            # get extension of the file
+            extension = get_file_extension(file)
+            # categorize the file based on its extention
+            category = categorize_file(extension)
+            # move the file to the category folder
+            file_mover.move_file(file, category)
+            # insert success message
+            self.text_results.insert(tk.END, f"Moved '{file}' to '{category}' folder.\n")
+
+
+
 
 
 
