@@ -1,81 +1,122 @@
- # FlexiSort – Automatisches Datei-Organisations-Tool mit Python
+# FlexiSort – Smart File Organizer with Python
 
 ## Projektübersicht
 
-FlexiSort ist ein Python-basiertes Automatisierungstool, das Dateien in einem ausgewählten Ordner automatisch organisiert.
-Das Programm scannt den Ordner, erkennt Dateitypen anhand der Endungen und verschiebt die Dateien in entsprechende Ordner wie **Bilder**, **Dokumente**, **Musik** oder **Videos**.
+FlexiSort ist eine Python-basierte Desktop-Anwendung zur automatischen Organisation von Dateien.
 
-Dieses Projekt zeigt, wie Python verwendet werden kann, um alltägliche Aufgaben zu automatisieren und die Dateiverwaltung zu vereinfachen.
+Der Benutzer kann einen Ordner auswählen, woraufhin das Programm die enthaltenen Dateien analysiert, anhand ihrer Dateiendungen kategorisiert und automatisch in passende Ordner verschiebt.
+
+Zur Verbesserung der Benutzerfreundlichkeit wurde zusätzlich eine grafische Benutzeroberfläche mit Tkinter entwickelt.
 
 ---
 
 ## Ziel des Projekts
 
-Viele Benutzer sammeln über die Zeit eine große Anzahl von Dateien, z. B. im **Downloads-Ordner**.
-Manuelles Sortieren wird schnell zeitaufwendig und unübersichtlich.
+Im Alltag sammeln sich häufig viele verschiedene Dateien in einem Ordner an, beispielsweise im Downloads-Ordner.
 
-FlexiSort soll diesen Prozess beschleunigen und die Organisation von Dateien automatisch übernehmen.
+Die manuelle Organisation dieser Dateien ist zeitaufwendig und oft unübersichtlich.
+
+Ziel dieses Projekts ist es, diesen Prozess zu automatisieren und eine einfache Möglichkeit zur Dateiverwaltung bereitzustellen.
 
 ---
 
-## Hauptfunktionen (Version 1)
+## Hauptfunktionen
 
-* Scan eines ausgewählten Ordners
-* Erkennung von Dateitypen über die Dateiendung
-* Automatische Erstellung von Kategorie-Ordnern
-* Verschieben der Dateien in die passenden Ordner
-* Ausgabe einer Zusammenfassung der verschobenen Dateien
+* Auswahl eines Ordners über eine grafische Benutzeroberfläche
+* Automatisches Scannen aller Dateien im ausgewählten Ordner
+* Erkennung von Dateitypen anhand der Dateiendung
+* Automatische Kategorisierung von Dateien
+* Erstellung passender Kategorie-Ordner
+* Verschieben der Dateien in die entsprechenden Ordner
+* Anzeige der Ergebnisse direkt in der Anwendung
 
-Beispielausgabe:
+Unterstützte Kategorien:
 
-```
-Bilder verschoben: 12
-Dokumente verschoben: 5
-Videos verschoben: 3
-```
+* Images
+* Documents
+* Audio
+* Videos
+* Others
 
 ---
 
 ## Verwendete Technologien
 
-* **Python** – Programmiersprache
-* **os** – Zugriff auf das Dateisystem
-* **shutil** – Verschieben von Dateien zwischen Ordnern
+* Python
+* Tkinter
+* os
+* pathlib
+* shutil
 
-Diese Bibliotheken ermöglichen dem Programm, Ordner und Dateien zu erkennen, zu verwalten und zu verschieben.
+Zusätzlich wurde objektorientierte Programmierung (OOP) verwendet, um die Anwendung übersichtlich und erweiterbar zu gestalten.
 
 ---
 
 ## Projektstruktur
 
-```
+
 flexisort/
 │
 ├── main.py
+├── gui.py
 ├── scanner.py
 ├── organizer.py
+├── mover.py
+├── logo.png
 └── README.md
-```
 
-* **main.py** – Startet das Programm
-* **scanner.py** – Verantwortlich für das Scannen des Ordners und das Erkennen von Dateien
-* **organizer.py** – Kategorisiert Dateien und verschiebt sie in die passenden Ordner
+
+### Beschreibung der Module
+
+**main.py**
+
+Startpunkt der Anwendung.
+
+**gui.py**
+
+Enthält die grafische Benutzeroberfläche sowie die Interaktion mit dem Benutzer.
+
+**scanner.py**
+
+Scannt den ausgewählten Ordner und erstellt eine Liste aller Dateien.
+
+**organizer.py**
+
+Ermittelt Dateiendungen und ordnet Dateien den passenden Kategorien zu.
+
+**mover.py**
+
+Verantwortlich für das Erstellen der Zielordner und das Verschieben der Dateien.
 
 ---
 
-## Zukünftige Verbesserungen
+## Objektorientierte Programmierung
 
-* Benutzerdefinierte Sortierregeln
-* Konfigurationsdatei für eigene Kategorien
-* Grafische Benutzeroberfläche (GUI)
-* Duplikat-Erkennung
-* Automatische, zeitgesteuerte Organisation
+Für die Anwendung wurden eigene Klassen eingesetzt.
 
-Diese Verbesserungen könnten FlexiSort zu einem fortgeschrittenen Automatisierungstool machen.
+### FileMover
+
+Die Klasse `FileMover` kapselt die gesamte Logik zum Verschieben von Dateien.
+
+### FlexiSortApp
+
+Die Klasse `FlexiSortApp` verwaltet die grafische Benutzeroberfläche und verbindet alle Module miteinander.
+
+---
+
+## Zukünftige Erweiterungen
+
+Für zukünftige Versionen sind folgende Erweiterungen geplant:
+
+* Preview-Funktion vor dem Organisieren der Dateien
+* Modernisierung und Erweiterung der Benutzeroberfläche
+* Benutzerdefinierte Kategorien und Ordnernamen
+* Intelligente Dateikategorisierung mit KI-Unterstützung
 
 ---
 
 ## Fazit
 
-FlexiSort ist ein einfaches, aber effektives Tool, das zeigt, wie Python praktische Automatisierung im Alltag unterstützen kann.
-Es spart Zeit, reduziert manuelle Arbeit und ist als Ausgangspunkt für weiterführende Entwicklungen geeignet.
+FlexiSort kombiniert Dateiverwaltung, Automatisierung und eine grafische Benutzeroberfläche in einer Anwendung.
+
+Das Projekt zeigt den Einsatz von Python, modularer Softwareentwicklung und objektorientierter Programmierung zur Lösung eines praktischen Problems.
