@@ -2,7 +2,7 @@ from scanner import scan_folder
 from organizer import get_file_extension , categorize_file
 from mover import FileMover
 
-path = "C:/Users/mahna/Downloads/2 Schuljahr/Python/Test_FlexiSort"
+path = input("Enter folder path: ").strip()
 files = scan_folder(path)
 print(files)
 
